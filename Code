@@ -1,0 +1,58 @@
+class MedicalDiagnosisSystem:
+    def __init__(self):
+        self.symptoms = set()
+
+        self.diseases = {
+            "Flu (Influenza)": {"fever", "cough", "sore throat", "runny nose", "muscle aches", "fatigue"},
+            "Common Cold": {"runny nose", "sneezing", "sore throat", "mild cough", "nasal congestion"},
+            "Measles": {"fever", "rash", "cough", "runny nose", "conjunctivitis"},
+            "Malaria": {"fever", "chills", "sweating", "headache", "muscle pain"},
+            "Dengue Fever": {"high fever", "severe headache", "joint pain", "skin rash", "bleeding gums"},
+            "Pneumonia": {"fever", "cough", "shortness of breath", "chest pain", "fatigue"},
+            "Tuberculosis (TB)": {"chronic cough", "blood in sputum", "night sweats", "weight loss", "fatigue"},
+            "COVID-19": {"fever", "dry cough", "shortness of breath", "loss of taste", "body aches"},
+            "Typhoid Fever": {"high fever", "weakness", "stomach pain", "loss of appetite", "diarrhea"},
+            "Cholera": {"severe diarrhea", "dehydration", "vomiting", "muscle cramps"},
+        }
+
+    def add_symptom(self, symptom):
+        self.symptoms.add(symptom.lower())
+
+    def diagnose(self):
+        if not self.symptoms:
+            return "No symptoms entered."
+
+        results = []
+
+        for disease, sym_set in self.diseases.items():
+            match_count = len(self.symptoms & sym_set)
+            score = match_count / len(sym_set)
+
+            if match_count > 0:
+                results.append((disease, score))
+
+        if not results:
+            return "No matching disease found. Consult a doctor."
+
+        # Sort by highest match
+        results.sort(key=lambda x: x[1], reverse=True)
+
+        response = "Possible diagnoses:\n"
+        for disease, score in results[:3]:  # top 3
+            response += f"- {disease} ({round(score*100, 2)}% match)\n"
+
+        return response
+
+
+# Example usage
+if __name__ == "__main__":
+    system = MedicalDiagnosisSystem()
+
+    print("Enter symptoms one by one (type 'done' to finish):")
+    while True:
+        symptom = input("Enter a symptom: ").strip().lower()
+        if symptom == "done":
+            break
+        system.add_symptom(symptom)
+
+    print(system.diagnose())
