@@ -1,0 +1,24 @@
+Medical Diagnosis System
+Overview
+This project is a Medical Diagnosis System that helps identify possible diseases based on user symptoms using machine learning techniques. It aims to assist in early detection and provide basic health insights.
+
+Features
+Predicts diseases based on symptoms
+User-friendly interface
+Fast and accurate results
+Uses machine learning models
+
+Technologies Used
+Python
+Machine Learning (e.g., CNN / MobileNet)
+Pandas, NumPy
+Flask / Streamlit (if applicable)
+
+How to Use
+Clone the repository
+Install required libraries (pip install -r requirements.txt)
+Run the application (python app.py)
+Enter symptoms and get predictions
+
+Purpose
+To provide a simple tool for preliminary medical diagnosis and awareness.
